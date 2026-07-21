@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --bg: #f5f8fc;
   --surface: #ffffff;
   --ink: #0b1f3a;
@@ -8,10 +9,58 @@
   --border: rgba(11, 31, 58, 0.1);
   --primary: #0f4c81;
   --primary-dark: #0a355c;
-  --accent: #0d9488;
+  --primary-contrast: #ffffff;
+  --accent: #087c73;
   --accent-soft: rgba(13, 148, 136, 0.12);
   --highlight: #f59e0b;
+  --error: #b42318;
+  --overlay: rgba(11, 31, 58, 0.48);
+  --footer-bg: #0b1f3a;
+  --footer-ink: #ffffff;
+  --footer-accent: #67ded3;
+  --map-bg: #dbe7f3;
+  --map-grid: #8294aa;
+  --hero-glow-accent: rgba(13, 148, 136, 0.18);
+  --hero-glow-primary: rgba(15, 76, 129, 0.16);
+  --hero-start: #eef4fb;
+  --hero-mid: #f5f8fc;
+  --hero-end: #ffffff;
+  --band-mid: #0d6e8c;
+  --band-ink: #ffffff;
+  --band-action: #ffffff;
+  --band-action-ink: #0f4c81;
   --nav-height: 4.25rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #081421;
+  --surface: #0e2032;
+  --ink: #edf5fc;
+  --muted: #a9bbca;
+  --border: rgba(184, 211, 232, 0.18);
+  --primary: #81bff0;
+  --primary-dark: #a9d5f6;
+  --primary-contrast: #071725;
+  --accent: #58d1c5;
+  --accent-soft: rgba(88, 209, 197, 0.14);
+  --highlight: #f7bd4f;
+  --error: #ff9188;
+  --overlay: rgba(1, 8, 15, 0.72);
+  --footer-bg: #06111c;
+  --footer-ink: #edf5fc;
+  --footer-accent: #67ded3;
+  --map-bg: #112b40;
+  --map-grid: #42647d;
+  --hero-glow-accent: rgba(35, 168, 157, 0.18);
+  --hero-glow-primary: rgba(59, 130, 190, 0.2);
+  --hero-start: #0c2134;
+  --hero-mid: #091927;
+  --hero-end: #081421;
+  --band-mid: #116b85;
+  --band-ink: #ffffff;
+  --band-action: #ffffff;
+  --band-action-ink: #0f4c81;
 }
 
 @theme inline {
@@ -22,9 +71,19 @@
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
+  --color-primary-contrast: var(--primary-contrast);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-highlight: var(--highlight);
+  --color-error: var(--error);
+  --color-overlay: var(--overlay);
+  --color-footer: var(--footer-bg);
+  --color-footer-ink: var(--footer-ink);
+  --color-footer-accent: var(--footer-accent);
+  --color-map: var(--map-bg);
+  --color-band-ink: var(--band-ink);
+  --color-band-action: var(--band-action);
+  --color-band-action-ink: var(--band-action-ink);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
 }
@@ -57,16 +116,41 @@ body {
   color: var(--ink);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   min-height: 100%;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 35%, white);
+  background: color-mix(in srgb, var(--accent) 35%, var(--surface));
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
+}
+
+footer :focus-visible {
+  outline-color: var(--footer-accent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.82;
+}
+
+.theme-icon-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-light {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-dark {
+  display: block;
 }
 
 .font-display {
@@ -75,11 +159,19 @@ body {
 
 .gradient-hero {
   background:
-    radial-gradient(ellipse 80% 60% at 85% 10%, rgba(13, 148, 136, 0.18), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 10% 80%, rgba(15, 76, 129, 0.16), transparent 50%),
-    linear-gradient(180deg, #eef4fb 0%, #f5f8fc 55%, #ffffff 100%);
+    radial-gradient(ellipse 80% 60% at 85% 10%, var(--hero-glow-accent), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 10% 80%, var(--hero-glow-primary), transparent 50%),
+    linear-gradient(180deg, var(--hero-start) 0%, var(--hero-mid) 55%, var(--hero-end) 100%);
 }
 
 .gradient-band {
-  background: linear-gradient(135deg, var(--primary) 0%, #0d6e8c 55%, var(--accent) 100%);
+  background: linear-gradient(135deg, #0f4c81 0%, var(--band-mid) 55%, #087c73 100%);
+  color: var(--band-ink);
+}
+
+.map-grid {
+  background-image:
+    linear-gradient(var(--map-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--map-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
 }

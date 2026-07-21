@@ -4,7 +4,7 @@ import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact ${SITE.name} — form, office details, and map placeholder.`,
+  description: `Explore the fictional ${SITE.name} inquiry form and illustrative office profile in this frontend portfolio demo.`,
 };
 
 export default function ContactPage() {

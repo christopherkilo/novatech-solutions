@@ -11,9 +11,9 @@ export function Testimonials() {
     <section className="bg-surface py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Testimonials"
-          title="Clients who trust NovaTech"
-          description="Placeholder feedback that demonstrates the tone and outcomes of a long-term MSP partnership."
+          eyebrow="Illustrative perspectives"
+          title="What a strong partnership could feel like"
+          description="These fictional voices demonstrate the communication and outcomes this portfolio concept is designed to convey; they are not customer reviews."
           align="center"
         />
 

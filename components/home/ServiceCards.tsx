@@ -29,12 +29,14 @@ type ServiceCardsProps = {
   limit?: number;
   showHeader?: boolean;
   className?: string;
+  headingLevel?: "h1" | "h2";
 };
 
 export function ServiceCards({
   limit,
   showHeader = true,
   className,
+  headingLevel = "h2",
 }: ServiceCardsProps) {
   const items = limit ? SERVICES.slice(0, limit) : SERVICES;
 
@@ -45,6 +47,7 @@ export function ServiceCards({
           eyebrow="Services"
           title="IT capabilities built for business continuity"
           description="From day-to-day support to strategic projects, NovaTech delivers reliable technology outcomes with clear communication."
+          headingLevel={headingLevel}
         />
       ) : null}
 
@@ -65,7 +68,7 @@ export function ServiceCards({
               transition={springHover}
               className="group rounded-2xl border border-border bg-surface p-6 shadow-sm transition hover:border-accent/40 hover:shadow-md"
             >
-              <div className="mb-4 inline-flex size-12 items-center justify-center rounded-xl bg-accent-soft text-accent transition group-hover:bg-accent group-hover:text-white">
+              <div className="mb-4 inline-flex size-12 items-center justify-center rounded-xl bg-accent-soft text-accent transition group-hover:bg-accent group-hover:text-primary-contrast">
                 <Icon className="size-5" aria-hidden />
               </div>
               <h3 className="font-display text-lg font-semibold text-ink">

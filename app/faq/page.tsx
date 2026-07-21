@@ -6,7 +6,7 @@ import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: `Frequently asked questions about ${SITE.name} managed IT and consulting services.`,
+  description: `Illustrative answers about the fictional ${SITE.name} managed IT and consulting service model.`,
 };
 
 export default function FaqPage() {
@@ -16,8 +16,9 @@ export default function FaqPage() {
         <SectionHeader
           eyebrow="FAQ"
           title="Answers before the kickoff call"
-          description="Animated accordion with keyboard-accessible controls. Expand any question to learn more."
+          description="Explore practical answers about support, security, remote work, and onboarding."
           align="center"
+          headingLevel="h1"
         />
         <Accordion />
       </section>

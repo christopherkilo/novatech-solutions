@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/home/CtaBand";
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: `Selected ${SITE.name} engagements across managed IT, security, cloud, and web projects.`,
+  description: `Illustrative ${SITE.name} case studies demonstrating managed IT, security, cloud, and web project storytelling.`,
 };
 
 export default function PortfolioPage() {
@@ -15,13 +15,14 @@ export default function PortfolioPage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Portfolio"
-          title="Selected client engagements"
-          description="Placeholder case summaries you can replace with real project outcomes and metrics."
+          title="Illustrative engagement concepts"
+          description="Fictional mini case studies created for this portfolio demo. They show how NovaTech would frame challenges, scope, and intended outcomes—not completed client work or measured results."
+          headingLevel="h1"
         />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {PORTFOLIO_ITEMS.map((item, i) => (
             <Reveal key={item.id} delay={i * 0.04}>
-              <article className="h-full rounded-2xl border border-border bg-surface p-6 shadow-sm transition hover:border-accent/35 hover:shadow-md">
+              <article className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 shadow-sm transition hover:border-accent/35 hover:shadow-md">
                 <p className="text-xs font-semibold uppercase tracking-wider text-accent">
                   {item.category}
                 </p>
@@ -31,6 +32,32 @@ export default function PortfolioPage() {
                 <p className="mt-3 text-sm leading-relaxed text-muted">
                   {item.summary}
                 </p>
+                <dl className="mt-5 space-y-4 border-t border-border pt-5">
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-primary">
+                      Challenge
+                    </dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-muted">
+                      {item.challenge}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-primary">
+                      Scope
+                    </dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-muted">
+                      {item.scope}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-accent">
+                      Intended outcome
+                    </dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-muted">
+                      {item.outcome}
+                    </dd>
+                  </div>
+                </dl>
               </article>
             </Reveal>
           ))}

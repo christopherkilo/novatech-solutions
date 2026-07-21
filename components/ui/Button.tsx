@@ -10,9 +10,9 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-primary text-white shadow-sm hover:bg-primary-dark",
+    "bg-primary text-primary-contrast shadow-sm hover:bg-primary-dark",
   secondary:
-    "bg-accent text-white shadow-sm hover:brightness-110",
+    "bg-accent text-primary-contrast shadow-sm hover:brightness-110",
   outline:
     "border border-border bg-surface text-ink hover:border-primary/40 hover:bg-primary/5",
   ghost: "bg-transparent text-ink hover:bg-ink/5",
@@ -50,7 +50,7 @@ export function Button({
   "aria-expanded": ariaExpanded,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],
     className,

@@ -5,14 +5,14 @@ import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `${SITE.name} services: managed IT, repair, networking, cybersecurity, websites, and cloud.`,
+  description: `Illustrative ${SITE.name} service offerings for managed IT, repair, networking, cybersecurity, websites, and cloud.`,
 };
 
 export default function ServicesPage() {
   return (
     <>
       <div className="gradient-hero border-b border-border pt-10">
-        <ServiceCards />
+        <ServiceCards headingLevel="h1" />
       </div>
       <CtaBand />
     </>

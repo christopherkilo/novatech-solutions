@@ -3,18 +3,18 @@ import { NAV_LINKS, SITE } from "@/lib/constants";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-border bg-ink text-white">
+    <footer className="mt-auto border-t border-border bg-footer text-footer-ink">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
         <div>
           <p className="font-display text-xl font-bold">
-            <span className="text-teal-300">Nova</span>Tech Solutions
+            <span className="text-footer-accent">Nova</span>Tech Solutions
           </p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-footer-ink/70">
             {SITE.description}
           </p>
         </div>
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-white/50">
+          <p className="text-sm font-semibold uppercase tracking-wider text-footer-ink/60">
             Explore
           </p>
           <ul className="mt-4 space-y-2">
@@ -22,7 +22,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-white/75 transition hover:text-white"
+                  className="text-sm text-footer-ink/75 transition hover:text-footer-ink"
                 >
                   {link.label}
                 </Link>
@@ -31,17 +31,17 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-white/50">
-            Contact
+          <p className="text-sm font-semibold uppercase tracking-wider text-footer-ink/60">
+            Demo contact
           </p>
-          <ul className="mt-4 space-y-2 text-sm text-white/75">
+          <ul className="mt-4 space-y-2 text-sm text-footer-ink/75">
             <li>
-              <a href={`tel:${SITE.phone}`} className="hover:text-white">
+              <a href={`tel:${SITE.phone}`} className="hover:text-footer-ink">
                 {SITE.phone}
               </a>
             </li>
             <li>
-              <a href={`mailto:${SITE.email}`} className="hover:text-white">
+              <a href={`mailto:${SITE.email}`} className="hover:text-footer-ink">
                 {SITE.email}
               </a>
             </li>
@@ -50,8 +50,8 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="border-t border-footer-ink/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-footer-ink/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>{SITE.copyright}</p>
           <p>Managed IT · Consulting · Cybersecurity</p>
         </div>

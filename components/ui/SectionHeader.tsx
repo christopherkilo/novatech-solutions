@@ -11,6 +11,7 @@ type SectionHeaderProps = {
   align?: "left" | "center";
   className?: string;
   light?: boolean;
+  headingLevel?: "h1" | "h2";
 };
 
 export function SectionHeader({
@@ -20,8 +21,10 @@ export function SectionHeader({
   align = "left",
   className,
   light = false,
+  headingLevel = "h2",
 }: SectionHeaderProps) {
   const reducedMotion = useReducedMotion();
+  const Heading = headingLevel;
 
   const content = (
     <>
@@ -29,25 +32,25 @@ export function SectionHeader({
         <p
           className={cn(
             "mb-3 text-xs font-semibold uppercase tracking-[0.2em]",
-            light ? "text-teal-100" : "text-accent",
+            light ? "text-band-ink/85" : "text-accent",
           )}
         >
           {eyebrow}
         </p>
       ) : null}
-      <h2
+      <Heading
         className={cn(
           "font-display text-3xl font-semibold tracking-tight md:text-4xl",
-          light ? "text-white" : "text-ink",
+          light ? "text-band-ink" : "text-ink",
         )}
       >
         {title}
-      </h2>
+      </Heading>
       {description ? (
         <p
           className={cn(
             "mt-4 max-w-2xl text-base leading-relaxed md:text-lg",
-            light ? "text-white/80" : "text-muted",
+            light ? "text-band-ink/80" : "text-muted",
             align === "center" && "mx-auto",
           )}
         >

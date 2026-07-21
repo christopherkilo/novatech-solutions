@@ -7,7 +7,7 @@ import { CtaBand } from "@/components/home/CtaBand";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `Learn about ${SITE.name} — our mission, approach, and commitment to reliable IT partnerships.`,
+  description: `Explore the fictional ${SITE.name} mission, approach, and operating principles in this frontend portfolio demo.`,
 };
 
 export default function AboutPage() {
@@ -18,7 +18,8 @@ export default function AboutPage() {
           <SectionHeader
             eyebrow="About"
             title="A technology partner built on trust"
-            description="NovaTech Solutions helps organizations run secure, dependable technology—so teams can focus on customers, not outages."
+            description="This fictional company profile shows how NovaTech would help organizations run secure, dependable technology—so teams can focus on customers, not outages."
+            headingLevel="h1"
           />
           <div className="grid gap-8 lg:grid-cols-2">
             <Reveal>

@@ -38,7 +38,7 @@ export function Hero() {
             className="mt-8 flex flex-wrap gap-3"
           >
             <Button href="/contact" size="lg">
-              Get Started
+              Start demo inquiry
               <ArrowRight className="size-4" aria-hidden />
             </Button>
             <Button href="/services" variant="outline" size="lg">
@@ -55,14 +55,14 @@ export function Hero() {
         >
           <div className="rounded-3xl border border-border bg-surface p-6 shadow-xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-              Operations snapshot
+              Illustrative service blueprint
             </p>
             <ul className="mt-5 space-y-4">
               {[
-                ["Uptime monitoring", "Active"],
-                ["Security posture", "Hardened"],
-                ["Help desk queue", "Healthy"],
-                ["Backup verification", "Passing"],
+                ["Uptime monitoring", "Planned"],
+                ["Security baseline", "Defined"],
+                ["Help desk workflow", "Mapped"],
+                ["Backup verification", "Scheduled"],
               ].map(([label, status]) => (
                 <li
                   key={label}
@@ -75,10 +75,10 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            <div className="mt-5 rounded-xl gradient-band p-4 text-white">
-              <p className="text-sm font-semibold">Trusted MSP partner</p>
-              <p className="mt-1 text-xs text-white/80">
-                Predictable support. Clear reporting. Secure foundations.
+            <div className="mt-5 rounded-xl gradient-band p-4 text-band-ink">
+              <p className="text-sm font-semibold">Demo operations model</p>
+              <p className="mt-1 text-xs text-band-ink/80">
+                Example interface only—no live systems or analytics.
               </p>
             </div>
           </div>
