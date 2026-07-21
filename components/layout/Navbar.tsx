@@ -3,11 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu } from "lucide-react";
+import { ArrowLeft, Menu } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+
+const PORTFOLIO_CASE_STUDY = `${
+  process.env.NEXT_PUBLIC_PORTFOLIO_URL ?? "http://localhost:3000"
+}/projects/novatech-solutions`;
 
 export function Navbar() {
   const pathname = usePathname();
@@ -64,6 +68,13 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <a
+              href={PORTFOLIO_CASE_STUDY}
+              className="hidden h-9 items-center gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 text-sm font-semibold text-primary transition hover:border-primary/40 hover:bg-primary/10 sm:inline-flex"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden />
+              Case study
+            </a>
             <div className="hidden sm:block">
               <Button href="/contact" size="sm">
                 Get Started

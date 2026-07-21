@@ -1,10 +1,6 @@
 import Link from "next/link";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 
-const PORTFOLIO_CASE_STUDY = `${
-  process.env.NEXT_PUBLIC_PORTFOLIO_URL ?? "http://localhost:3000"
-}/projects/novatech-solutions`;
-
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-border bg-ink text-white">
@@ -57,15 +53,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>{SITE.copyright}</p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p>Managed IT · Consulting · Cybersecurity</p>
-            <a
-              href={PORTFOLIO_CASE_STUDY}
-              className="text-white/75 transition hover:text-white"
-            >
-              View portfolio case study →
-            </a>
-          </div>
+          <p>Managed IT · Consulting · Cybersecurity</p>
         </div>
       </div>
     </footer>

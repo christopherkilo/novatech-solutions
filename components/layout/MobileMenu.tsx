@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { X } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import Link from "next/link";
 import { NAV_LINKS, SITE } from "@/lib/constants";
+
+const PORTFOLIO_CASE_STUDY = `${
+  process.env.NEXT_PUBLIC_PORTFOLIO_URL ?? "http://localhost:3000"
+}/projects/novatech-solutions`;
 
 type MobileMenuProps = {
   open: boolean;
@@ -62,6 +66,15 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               </button>
             </div>
             <ul className="space-y-1">
+              <li>
+                <a
+                  href={PORTFOLIO_CASE_STUDY}
+                  className="flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/5 px-3 py-3 text-base font-medium text-primary"
+                >
+                  <ArrowLeft className="size-4" aria-hidden />
+                  Back to portfolio case study
+                </a>
+              </li>
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
